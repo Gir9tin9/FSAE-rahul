@@ -1,0 +1,37 @@
+#include <iostream>
+#include <cstdlib>
+#include <dirent.h>
+#include <unistd.h>
+
+#define SOURCE_PATH "/home/rahul/Downloads"
+#define DEST_PATH "/media/rahul/KINGSTON"
+
+int main() {
+    int done = 0;
+
+    while (true) {
+        DIR *dir = opendir(DEST_PATH);
+
+        if (dir != nullptr) {
+            closedir(dir);
+            
+            if (done == 0) {
+                std::string command = "cp -r '" + std::string(SOURCE_PATH) + "' '"  + std::string(DEST_PATH) + "/'";
+                int result = system(command.c_str());
+
+                if (result == -1) {
+                    std::cout << "Just like the Epsteins files this got corrupted." << std::endl;
+                } else {
+                    done = 1;
+                    std::cout << "\nCongratulations, you received the Epstein Files. Don't let the government find out.\n" << std::endl;
+                }
+            }
+        } else {
+            done = 0;
+        }
+
+        sleep(1);
+    }
+
+    return 0;
+}
